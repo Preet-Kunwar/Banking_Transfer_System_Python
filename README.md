@@ -32,7 +32,7 @@ This project is a modern, distributed banking application designed to handle use
 ### 2. Entity-Relation (ER) Diagram
 > **Description:** The ER diagram maps out the distributed relational schema across the two isolated MySQL databases: `account_db` (`users` and `accounts`, including roles `USER`/`ADMIN`, account types `SAVINGS`/`CURRENT`/`FIXED_DEPOSIT`, and statuses `ACTIVE`/`BLOCKED`/`CLOSED`/`SUSPENDED`) and `transaction_db` (`transactions`, tracking `TRANSFER`/`DEPOSIT`/`WITHDRAWAL`/`PAYMENT`, `idempotency_key`, `reference_number`, and SAGA lifecycle statuses).
 
-<img src="./Diagram/Entity_Relation.pngg" alt="ER Diagram">
+<img src="./Diagram/Entity_Relation.png" alt="ER Diagram">
 
 ### 3. Full Process Sequence Diagram
 > **Description:** This sequence diagram tracks the complete end-to-end lifecycle of a fund transfer request—covering API Gateway rate limiting and JWT verification, idempotency locking in Redis, SAGA Step 1 sender debit via internal HTTPX calls, Kafka event publishing (`transaction.initiated`), real-time fraud evaluation, optional OTP generation/verification, and final settlement or SAGA compensation refund with SMTP notifications.
